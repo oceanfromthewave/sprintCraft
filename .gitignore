@@ -1,0 +1,25 @@
+@'
+# dependencies
+node_modules/
+pnpm-lock.yaml
+package-lock.json
+yarn.lock
+
+# build outputs
+dist/
+build/
+.vite/
+.next/
+out/
+
+# env
+.env
+.env.local
+
+# misc
+*.log
+*.tsbuildinfo
+.eslintcache
+coverage/
+.prisma/
+'@ | Set-Content -Path .gitignore -Encoding UTF8

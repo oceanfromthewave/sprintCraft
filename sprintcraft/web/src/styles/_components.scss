@@ -1,0 +1,114 @@
+@use "./_variables" as *;
+@use "./_mixins" as m;
+
+.container-slim { @include m.container-slim; }
+
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  border-bottom: 1px solid $color-border;
+  background: rgba($color-bg, 0.9);
+  backdrop-filter: saturate(180%) blur(8px);
+}
+
+.nav { display: flex; align-items: center; gap: 1rem; padding: .75rem 0; }
+.brand { font-weight: 600; }
+.nav__right { margin-left: auto; display: flex; align-items: center; gap: .75rem; font-size: .875rem; }
+.link { color: $color-primary; text-decoration: none; }
+.link:hover { opacity: .85; }
+
+.card { @include m.card; }
+.card--hover { transition: transform .15s ease, box-shadow .15s ease; }
+.card--hover:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0,0,0,.08); }
+
+.btn { @include m.btn-base; }
+.btn--primary { background: $color-primary; color: $color-primary-fg; }
+.btn--primary:hover:not(:disabled) { opacity: .9; }
+.btn--outline { border: 1px solid $color-border; background: transparent; color: $color-fg; }
+.btn--outline:hover:not(:disabled) { background: $color-muted; }
+.btn--danger { color: #b91c1c; border-color: #fecaca; background: transparent; }
+.btn--danger:hover:not(:disabled) { background: #fff1f2; }
+
+// Disabled button states
+.btn:disabled,
+.icon-btn:disabled {
+  cursor: not-allowed;
+  opacity: .6;
+}
+
+.icon-btn { @include m.btn-base; padding: .4rem; border: 1px solid $color-border; background: transparent; }
+.icon { width: 18px; height: 18px; display: inline-block; }
+
+.input, .select, .textarea {
+  width: 100%; border-radius: $radius-sm; border: 1px solid $color-input; background: transparent;
+  padding: .5rem .75rem; font-size: .875rem; outline: none;
+}
+.input:focus, .select:focus, .textarea:focus { border-color: $color-ring; }
+.textarea { min-height: 100px; }
+
+.label { display: block; margin-bottom: .25rem; font-size: .875rem; font-weight: 500; color: rgba($color-fg, .8); }
+.muted { font-size: .875rem; color: $color-muted-fg; }
+.badge { display: inline-flex; align-items: center; border: 1px solid $color-border; border-radius: 9999px; padding: .125rem .5rem; font-size: .75rem; }
+
+// Status pills
+.pill { display: inline-flex; align-items: center; gap: .375rem; border-radius: 9999px; padding: .125rem .5rem; font-size: .75rem; font-weight: 500; }
+.pill--todo { background: $status-todo-bg; color: $status-todo-fg; }
+.pill--doing { background: $status-doing-bg; color: $status-doing-fg; }
+.pill--done { background: $status-done-bg; color: $status-done-fg; }
+
+.form { display: grid; gap: .5rem; }
+.form-inline { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.spacer-y { margin: .75rem 0; }
+
+.list > ul { list-style: none; margin: 0; padding: 0; }
+.list__item { display: flex; align-items: center; gap: .5rem; padding: .75rem; border-top: 1px solid $color-border; }
+.list__item:first-child { border-top: 0; }
+.item-right { margin-left: auto; color: $color-muted-fg; font-size: .75rem; min-width: 11rem; text-align: right; }
+
+// Table-like helpers for lists
+.table { width: 100%; }
+.table__head, .table__row { display: grid; grid-template-columns: 1fr 160px 200px 120px; gap: .5rem; align-items: center; }
+.table__head { padding: .5rem .75rem; color: $color-muted-fg; font-size: .75rem; }
+.table__row { padding: .75rem; border-top: 1px solid $color-border; }
+.table__row:first-child { border-top: 0; }
+
+/* Toasts */
+.toast-container {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  gap: 8px;
+  z-index: 60;
+}
+.toast {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-left-width: 4px;
+  border-radius: 8px;
+  padding: .5rem .75rem;
+  box-shadow: 0 1px 2px rgba(0,0,0,.06);
+  font-size: .875rem;
+}
+.toast--success { border-left-color: #10b981; }
+.toast--error { border-left-color: #ef4444; }
+.toast--info { border-left-color: #3b82f6; }
+
+/* Spinner */
+.spinner {
+  width: 20px; height: 20px; border-radius: 50%;
+  border: 2px solid #e5e7eb; border-top-color: #94a3b8;
+  animation: sp .8s linear infinite;
+}
+@keyframes sp { to { transform: rotate(360deg); } }
+
+/* Card hover */
+.card--hover { transition: transform .15s ease, box-shadow .15s ease; }
+.card--hover:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0,0,0,.08); }
+
+/* Responsive table */
+@media (max-width: 640px) {
+  .table__head { display: none; }
+  .table__row { grid-template-columns: 1fr; gap: .25rem; }
+  .item-right { min-width: auto; text-align: left; }
+}
