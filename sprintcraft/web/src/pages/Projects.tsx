@@ -139,6 +139,7 @@ export default function ProjectsPage() {
     </div>
   );
 }
+
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { api } from "../lib/api";
@@ -152,11 +153,17 @@ export default function ProjectsPage() {
 
   // Filters and pagination
   const [q, setQ] = useState("");
-  const [sort, setSort] = useState<"newest" | "oldest" | "name_asc" | "name_desc">("newest");
+  const [sort, setSort] = useState<
+    "newest" | "oldest" | "name_asc" | "name_desc"
+  >("newest");
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
 
-  const { data, isLoading, error: qError } = useQuery({
+  const {
+    data,
+    isLoading,
+    error: qError,
+  } = useQuery({
     queryKey: ["projects", q, sort, page, pageSize],
     queryFn: async () => {
       const params = new URLSearchParams();
@@ -193,7 +200,10 @@ export default function ProjectsPage() {
   const [name, setName] = useState("");
   const [description, setDesc] = useState("");
   const [creating, setCreating] = useState(false);
-  const [projectToDelete, setProjectToDelete] = useState<{ id: number; name: string } | null>(null);
+  const [projectToDelete, setProjectToDelete] = useState<{
+    id: number;
+    name: string;
+  } | null>(null);
 
   const create = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -241,7 +251,11 @@ export default function ProjectsPage() {
       <h2 className="page-title">Projects</h2>
 
       {/* Create form */}
-      <form onSubmit={create} className="form-inline" style={{ marginBottom: ".75rem" }}>
+      <form
+        onSubmit={create}
+        className="form-inline"
+        style={{ marginBottom: ".75rem" }}
+      >
         <input
           className="input"
           placeholder="New project name"
@@ -255,7 +269,11 @@ export default function ProjectsPage() {
           value={description}
           onChange={(e) => setDesc(e.target.value)}
         />
-        <button className="btn btn--primary" type="submit" disabled={creating || !name.trim()}>
+        <button
+          className="btn btn--primary"
+          type="submit"
+          disabled={creating || !name.trim()}
+        >
           Create
         </button>
       </form>
@@ -310,11 +328,18 @@ export default function ProjectsPage() {
                 </Link>
                 {p.description && <div className="muted">{p.description}</div>}
               </div>
-              <div className="item-right" style={{ display: "flex", alignItems: "center", gap: 8 }}>
+              <div
+                className="item-right"
+                style={{ display: "flex", alignItems: "center", gap: 8 }}
+              >
                 {typeof p.issueCount === "number" && (
-                  <span className="badge" title="Issues in project">{p.issueCount} issues</span>
+                  <span className="badge" title="Issues in project">
+                    {p.issueCount} issues
+                  </span>
                 )}
-                <span className="muted">{new Date(p.createdAt).toLocaleDateString()}</span>
+                <span className="muted">
+                  {new Date(p.createdAt).toLocaleDateString()}
+                </span>
                 <button
                   type="button"
                   className="btn btn--outline btn--danger"
@@ -334,8 +359,13 @@ export default function ProjectsPage() {
       </div>
 
       {/* Pagination */}
-      <div className="form-inline" style={{ justifyContent: "space-between", marginTop: 8 }}>
-        <div className="muted">Page {page} of {pageCount} · {total} total</div>
+      <div
+        className="form-inline"
+        style={{ justifyContent: "space-between", marginTop: 8 }}
+      >
+        <div className="muted">
+          Page {page} of {pageCount} · {total} total
+        </div>
         <div style={{ display: "flex", gap: 8 }}>
           <button
             type="button"
@@ -362,7 +392,9 @@ export default function ProjectsPage() {
             }}
           >
             {[10, 20, 50].map((n) => (
-              <option key={n} value={n}>{n} / page</option>
+              <option key={n} value={n}>
+                {n} / page
+              </option>
             ))}
           </select>
         </div>
